@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Etch-A-Sketch</title>
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+
+    <div id="container"></div>
+    <button id="resizeBtn">Resize Grid</button>
+
+
+    <script>
+        
+        
+        const container = document.getElementById ('container');
+        const resizeBtn = document.getElementById("resizeBtn");
+        
+        resizeBtn.addEventListener("click", function() {
+            let newSize = Number(prompt ("How many squares per side?"));
+
+            if (newSize < 1 || newSize > 100 || Number.isNaN (newSize)) {
+                alert ("Please enter a number between 1 and 100");
+                return;
+            }
+
+            container.innerHTML = "";
+            createGrid (newSize);
+        });
+        
+
+        
+
+        function createGrid (size) {
+            const fragment = document.createDocumentFragment();
+            const containerSize = 960;
+            const squareSize = containerSize / size;
+
+            for (let i=1; i <= size * size; i++) {
+                const myDiv = document.createElement ("div");
+                myDiv.classList.add("square");
+                myDiv.style.width = `${squareSize}px`;
+                myDiv.style.height = `${squareSize}px`;
+                fragment.appendChild(myDiv);
+                myDiv.addEventListener("mouseenter", function() {
+                myDiv.style.backgroundColor = "black";
+        });
+          
+        };
+        
+
+        container.appendChild (fragment);
+        }
+
+        container.innerHTML = "";
+
+        createGrid(16);
+
+        
+
+
+        
+
+    </script>
+</body>
+</html>
